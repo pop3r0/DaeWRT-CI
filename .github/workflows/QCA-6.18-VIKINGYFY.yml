@@ -45,7 +45,7 @@ jobs:
       #默认主题
       WRT_THEME: bootstrap
       #默认主机名
-      WRT_NAME: DAE-WRT
+      WRT_NAME: Attack
       #默认WIFI名称
       WRT_SSID: DAE-WRT
       #默认WIFI密码

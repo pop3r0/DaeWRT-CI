@@ -8,7 +8,7 @@
 set -e
 
 # ---------- 主机名 ----------
-uci -q set system.@system[0].hostname='JDC-ER1'
+uci -q set system.@system[0].hostname='Attack'
 uci -q commit system
 
 # ---------- 默认 LAN 地址 ----------
