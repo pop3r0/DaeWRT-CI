@@ -69,3 +69,7 @@ if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
 		echo "qualcommax set up nowifi successfully!"
 	fi
 fi
+
+# ---- 去掉 IPv6 默认包：来自 include/target.mk 的 DEFAULT_PACKAGES.router ----
+# 必须在 make defconfig 之前生效（Settings.sh 正好在它前面跑）
+sed -i '/odhcpd-ipv6only \\$/d; /odhcp6c \\$/d' include/target.mk
