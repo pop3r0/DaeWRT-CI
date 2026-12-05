@@ -73,3 +73,14 @@ fi
 # ---- 去掉 IPv6 默认包：来自 include/target.mk 的 DEFAULT_PACKAGES.router ----
 # 必须在 make defconfig 之前生效（Settings.sh 正好在它前面跑）
 sed -i '/odhcpd-ipv6only \\$/d; /odhcp6c \\$/d' include/target.mk
+
+# ---- 去掉 PPE QoS 默认包（target/linux/qualcommax/Makefile 的 DEFAULT_PACKAGES）----
+# 说明：硬件加速本体在内核（ipq60xx/config-default: CONFIG_QCOM_80211AX_PPE=y），
+# qca-ppe-qos 只是「把 tc 规则写进 PPE 分类器」的限速工具。
+# 长名先删，避免 qca-ppe-qos 把 luci-app-qca-ppe-qos 截断。
+for t in luci-i18n-qca-ppe-qos-zh-cn luci-app-qca-ppe-qos qca-ppe-qos; do
+	sed -i "s/\b$t\b//g" target/linux/qualcommax/Makefile
+done
+for t in kmod-sched-flower kmod-sched-prio kmod-sched-act-police kmod-sched-act-pedit kmod-sched-mqprio kmod-sched-ets dcb tc-tiny; do
+	sed -i "s/\b$t\b//g" target/linux/qualcommax/Makefile
+done
