@@ -2,18 +2,10 @@
 # 放到： package/base-files/files/etc/uci-defaults/99-jdcloud-mini
 # 首次启动跑一次，返回 0 后 OpenWrt 自动删除本脚本。
 #
-# 为什么需要它：DaeWRT 的 Settings.sh 只保证「把 aurora 包装进去」，
-# 但 luci 的默认主题是 /etc/config/luci 里的 mediaurlbase，没人改它，
-# 开机还是会落到 bootstrap。IPv6 也一样：不装 odhcpd 只是没有守护进程，
-# 内核里 IPv6 仍然开着，wan6 接口仍可能被建出来。
+# 裸版只做两件事：设主机名、关 IPv6。
+# 主题不再设置 —— 用的是 luci-theme-bootstrap，系统默认就是它。
 
 set -e
-
-# ---------- 默认主题 Aurora ----------
-uci -q set luci.themes.Aurora='/luci-static/aurora'
-uci -q set luci.main.mediaurlbase='/luci-static/aurora'
-uci -q set luci.main.lang='zh_cn'
-uci -q commit luci
 
 # ---------- 主机名 ----------
 uci -q set system.@system[0].hostname='JDC-ER1'

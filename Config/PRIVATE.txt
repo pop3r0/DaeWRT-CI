@@ -1,5 +1,5 @@
 # ============================================================
-#  DaeWRT-CI — 私有覆盖配置
+#  DaeWRT-CI — 私有覆盖配置（裸版）
 #  放到： Config/PRIVATE.txt
 #
 #  Settings.sh 最后会 `cat Config/PRIVATE.txt >> .config`，
@@ -11,21 +11,13 @@
 #     CONFIG_DEVEL=y
 #     CONFIG_KERNEL_DEBUG_INFO=y
 #     CONFIG_KERNEL_DEBUG_INFO_BTF=y
-#  那是给 daed / eBPF 用的。我们不用 daed，而且 DEBUG_INFO 会把内核撑大
-#  好几 MB —— 你的 0:HLOS 只有 12 MiB，没必要冒这个险。
-#  下面三行在文件末尾出现，kconfig 取最后一个值，所以能盖掉。
+# 那是给 daed / eBPF 用的。我们不用 daed，而且 DEBUG_INFO 会把内核撑大
+# 好几 MB —— 0:HLOS 只有 12 MiB，没必要冒这个险。
 # CONFIG_DEVEL is not set
 # CONFIG_KERNEL_DEBUG_INFO is not set
 # CONFIG_KERNEL_DEBUG_INFO_BTF is not set
 
-# ---------- 默认地址 / 主机名（覆盖 Settings.sh 的 WRT_IP / WRT_NAME）----------
-# 不改也行，那刷完就是 192.168.10.1。
-# 想留在 192.168.1.1 就把下面两行放开：
-# CONFIG_IP_ADDR=192.168.1.1
-# CONFIG_HOSTNAME=JDC-ER1
-
-# ---------- 主题保险 ----------
-CONFIG_PACKAGE_luci-theme-aurora=y
-CONFIG_PACKAGE_luci-app-aurora-config=y
+# ---------- 主题：只用自带 bootstrap ----------
+CONFIG_PACKAGE_luci-theme-bootstrap=y
 # CONFIG_PACKAGE_luci-theme-argon is not set
-# CONFIG_PACKAGE_luci-app-argon-config is not set
+# CONFIG_PACKAGE_luci-theme-aurora is not set

@@ -1,12 +1,12 @@
 #!/bin/bash
 # ============================================================
-#  DaeWRT-CI — 第三方套件精簡版
+#  DaeWRT-CI — 第三方套件（裸版）
 #  覆蓋原檔： Scripts/Packages.sh
 #
-#  原檔會 clone 二十幾個倉庫：argon/kucat/noobwrt/shadcn/fluent 五套主題、
-#  homeproxy、momo、nikki、daed、mosdns、qbittorrent、openlist2、easytier、
-#  vnt、netspeedtest、diskman…  這就是「臃腫」的主要來源，全部砍掉。
-#  只留 Aurora 主題 + eSIM 前端。
+#  原檔會 clone 二十幾個倉庫（五套主題、homeproxy、momo、nikki、daed、
+#  mosdns、qbittorrent、openlist2、easytier、vnt、netspeedtest…）。
+#  裸版：一個都不 clone。
+#  要恢復某個包時，把對應的 UPDATE_PACKAGE 那行放回來即可。
 # ============================================================
 
 UPDATE_PACKAGE() {
@@ -42,12 +42,9 @@ UPDATE_PACKAGE() {
 	fi
 }
 
-# ---------- 需求 3：Aurora 主題（含設定頁）----------
-UPDATE_PACKAGE "aurora" "eamonxg/luci-theme-aurora" "master"
-UPDATE_PACKAGE "aurora-config" "eamonxg/luci-app-aurora-config" "master"
-
-# ---------- 需求 1：eSIM 前端（lpac 核心在 packages feed 裡，不用 clone）----------
-UPDATE_PACKAGE "luci-app-epm" "stich86/luci-app-epm" "main"
+# ---------- 不再 clone 任何第三方包 ----------
+# 主題：只用 feeds 裡自帶的 luci-theme-bootstrap
+# eSIM：整套移除（lpac + luci-app-epm）
 
 # 私有擴展（沒有這個檔也沒關係）
 if [ -f "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh" ]; then
