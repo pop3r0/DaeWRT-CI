@@ -11,6 +11,10 @@ set -e
 uci -q set system.@system[0].hostname='JDC-ER1'
 uci -q commit system
 
+# ---------- 默认 LAN 地址 ----------
+uci -q set network.lan.ipaddr='10.0.0.1'
+uci -q set network.lan.netmask='255.255.255.0'
+
 # ---------- IPv6：删 wan6，接口层关掉 ----------
 uci -q delete network.wan6 || true
 uci -q set network.lan.ipv6='0'
