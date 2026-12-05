@@ -1,0 +1,44 @@
+#!/bin/sh
+# 放到： package/base-files/files/etc/uci-defaults/99-jdcloud-mini
+# 首次启动跑一次，返回 0 后 OpenWrt 自动删除本脚本。
+#
+# 为什么需要它：DaeWRT 的 Settings.sh 只保证「把 aurora 包装进去」，
+# 但 luci 的默认主题是 /etc/config/luci 里的 mediaurlbase，没人改它，
+# 开机还是会落到 bootstrap。IPv6 也一样：不装 odhcpd 只是没有守护进程，
+# 内核里 IPv6 仍然开着，wan6 接口仍可能被建出来。
+
+set -e
+
+# ---------- 默认主题 Aurora ----------
+uci -q set luci.themes.Aurora='/luci-static/aurora'
+uci -q set luci.main.mediaurlbase='/luci-static/aurora'
+uci -q set luci.main.lang='zh_cn'
+uci -q commit luci
+
+# ---------- 主机名 ----------
+uci -q set system.@system[0].hostname='JDC-ER1'
+uci -q commit system
+
+# ---------- IPv6：删 wan6，接口层关掉 ----------
+uci -q delete network.wan6 || true
+uci -q set network.lan.ipv6='0'
+uci -q set network.wan.ipv6='0'
+uci -q set dhcp.lan.dhcpv6='disabled'
+uci -q set dhcp.lan.ra='disabled'
+uci -q set dhcp.lan.ndp='disabled'
+uci -q set dhcp.@dnsmasq[0].filter_aaaa='1'
+uci -q commit network
+uci -q commit dhcp
+
+# ---------- IPv6：内核层关掉（/etc/init.d/sysctl 只读 sysctl.conf）----------
+if ! grep -q 'disable_ipv6' /etc/sysctl.conf 2>/dev/null; then
+	cat >> /etc/sysctl.conf <<-'EOF'
+
+	net.ipv6.conf.all.disable_ipv6=1
+	net.ipv6.conf.default.disable_ipv6=1
+	net.ipv6.conf.lo.disable_ipv6=1
+	EOF
+fi
+sysctl -p /etc/sysctl.conf >/dev/null 2>&1 || true
+
+exit 0
