@@ -43,6 +43,18 @@ CONFIG_PACKAGE_ip6tables-extra=n
 CONFIG_PACKAGE_kmod-ip6tables=n
 CONFIG_PACKAGE_kmod-nf-nat6=n
 
+# ---------- mihomo 需要的內核模組 ----------
+# TUN 模式必需：/dev/net/tun
+CONFIG_PACKAGE_kmod-tun=y
+# TPROXY 模式必需：nft 的 tproxy / socket 表達式
+CONFIG_PACKAGE_kmod-nft-tproxy=y
+CONFIG_PACKAGE_kmod-nft-socket=y
+
+# ---------- NSS WiFi 驅動：這台沒有射頻，純死重 ----------
+CONFIG_PACKAGE_kmod-nss-wifi-drv=n
+CONFIG_PACKAGE_nss-firmware=n
+CONFIG_PACKAGE_nss-firmware-ipq60xx=n
+
 # ---------- 主題：只用自帶的 bootstrap ----------
 # 不 clone 任何第三方主題包，所以只需要這一個
 CONFIG_PACKAGE_luci-theme-bootstrap=y

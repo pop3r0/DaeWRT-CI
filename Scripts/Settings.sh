@@ -84,3 +84,8 @@ done
 for t in kmod-sched-flower kmod-sched-prio kmod-sched-act-police kmod-sched-act-pedit kmod-sched-mqprio kmod-sched-ets dcb tc-tiny; do
 	sed -i "s/\b$t\b//g" target/linux/qualcommax/Makefile
 done
+
+# ---- 去掉 NSS WiFi 驱动：这台没有射频，驱动和固件都是死重 ----
+# 注意：只摘 kmod-nss-wifi-drv / nss-firmware*，PPE 转发不受影响（PPE 是另一套）
+sed -i 's/\bkmod-nss-wifi-drv\b//g' target/linux/qualcommax/ipq60xx/target.mk
+sed -i 's/\bnss-firmware\b//g; s/\bnss-firmware-ipq60xx\b//g' target/linux/qualcommax/ipq60xx/target.mk

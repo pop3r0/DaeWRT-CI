@@ -15,6 +15,12 @@ uci -q commit system
 uci -q set network.lan.ipaddr='10.0.0.1'
 uci -q set network.lan.netmask='255.255.255.0'
 
+# ---------- 流卸载默认关闭（mihomo TUN/TPROXY 的前提）----------
+uci -q set firewall.@defaults[0].flow_offloading='0' 2>/dev/null || true
+uci -q set firewall.@defaults[0].flow_offloading_hw='0' 2>/dev/null || true
+uci -q set firewall.@defaults[0].flow_offloading_bridge='0' 2>/dev/null || true
+uci -q commit firewall
+
 # ---------- IPv6：删 wan6，接口层关掉 ----------
 uci -q delete network.wan6 || true
 uci -q set network.lan.ipv6='0'
