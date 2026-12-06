@@ -29,6 +29,13 @@ uci -q set dhcp.lan.dhcpv6='disabled'
 uci -q set dhcp.lan.ra='disabled'
 uci -q set dhcp.lan.ndp='disabled'
 uci -q set dhcp.@dnsmasq[0].filter_aaaa='1'
+
+# ---------- 关掉 dnsmasq 的 DNS 重定向 ----------
+# 它会在 PREROUTING 把客户端发往任意 DNS 的查询截给本机 dnsmasq，
+# 抢在 mihomo 的 tun dns-hijack(any:53) 之前 —— 结果 DNS 不进 mihomo，
+# 分流失效且 DNS 走本机直连（泄露）。必须关。
+uci -q set dhcp.@dnsmasq[0].dns_redirect='0'
+
 uci -q commit network
 uci -q commit dhcp
 
